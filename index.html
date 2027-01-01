@@ -71,6 +71,7 @@ footer { padding-block: 24px 40px; border-block-start: 1px solid var(--rule); co
 <footer><div class="wrap">每个版本包含首屏和两项产品，页面文案相同，只比较视觉。</div></footer>
 <script>
 const main = document.querySelector("main"), cards = [...document.querySelectorAll(".option")];
+addEventListener("load", () => document.querySelectorAll("img").forEach((i) => { i.loading = "eager"; }));
 document.querySelectorAll("[data-to]").forEach((b) => b.addEventListener("click", () => {
   const top = document.querySelector(".bar").offsetTop, line = document.querySelector(".bar").getBoundingClientRect().bottom + 20, at = scrollY > top ? cards.findIndex((c) => c.getBoundingClientRect().bottom > line) : -1;
   main.dataset.view = b.dataset.to; document.querySelectorAll("[data-to]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
